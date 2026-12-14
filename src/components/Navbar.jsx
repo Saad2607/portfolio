@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaBars, FaTimes } from "react-icons/fa";
-import { FiDownload } from "react-icons/fi";
+import { FiDownload, FiSearch } from "react-icons/fi";
 import { personalInfo } from "../data/personalInfo";
 import ThemeToggle from "./ThemeToggle";
 
@@ -14,7 +14,7 @@ const navLinks = [
   { name: "Contact", href: "#contact" }
 ];
 
-export default function Navbar() {
+export default function Navbar({ onOpenCommandPalette }) {
   const [activeSection, setActiveSection] = useState("home");
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -127,8 +127,19 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right Actions: Download Resume & Theme Toggle */}
+        {/* Right Actions: Command Hub (⌘K), Download Resume & Theme Toggle */}
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenCommandPalette}
+            aria-label="Open Command Center (Ctrl+K)"
+            title="Command Center (Ctrl+K)"
+            className="inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded-full text-xs font-mono text-slate-700 dark:text-[#A7AEC4] hover:text-[#853BFF] dark:hover:text-white btn-glass-outline whitespace-nowrap"
+          >
+            <FiSearch className="w-3.5 h-3.5 text-[#853BFF] dark:text-[#A78BFA]" />
+            <span className="hidden xl:inline text-[11px] font-semibold">Ctrl+K</span>
+          </button>
+
           <a
             href={personalInfo.resume.downloadUrl}
             download={personalInfo.resume.filename}

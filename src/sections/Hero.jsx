@@ -261,6 +261,33 @@ export default function Hero() {
             <FiChevronDown className="w-4 h-4" />
           </button>
         </div>
+
+        {/* Continuous Engineering Capabilities Marquee Strip */}
+        <div className="mt-10 sm:mt-12 relative overflow-hidden py-3 border-y border-slate-200/70 dark:border-white/10">
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-slate-50 dark:from-[#070916] to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-slate-50 dark:from-[#070916] to-transparent z-10" />
+          <div className="marquee-track items-center gap-8 text-xs sm:text-sm font-mono text-slate-600 dark:text-[#A7AEC4]">
+            {[
+              "MERN Full-Stack Architecture",
+              "JWT & Role-Based Security",
+              "Electron Desktop Sync",
+              "React 19 & Tailwind UI",
+              "Flutter & Firebase Apps",
+              "Cloudinary Asset Pipelines",
+              "MERN Full-Stack Architecture",
+              "JWT & Role-Based Security",
+              "Electron Desktop Sync",
+              "React 19 & Tailwind UI",
+              "Flutter & Firebase Apps",
+              "Cloudinary Asset Pipelines"
+            ].map((item, idx) => (
+              <span key={idx} className="inline-flex items-center gap-3 whitespace-nowrap">
+                <span className="text-[#853BFF]">✦</span>
+                <span>{item}</span>
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

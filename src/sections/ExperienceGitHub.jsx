@@ -23,6 +23,7 @@ const getLevelClass = (level) => {
 
 export default function ExperienceGitHub() {
   const [githubStats, setGithubStats] = useState(verifiedGitHubData);
+  const [hoveredDay, setHoveredDay] = useState(null);
   const intern = workExperience[0];
 
   useEffect(() => {
@@ -226,10 +227,16 @@ export default function ExperienceGitHub() {
 
                 {/* Real GitHub Contribution Heatmap Grid */}
                 <div className="w-full min-w-0 overflow-x-auto pb-1">
-                  <div className="flex items-center justify-between text-[10px] font-mono text-slate-500 dark:text-[#A7AEC4] mb-2">
-                    <span className="flex items-center gap-1">
-                      <FiGitCommit className="text-emerald-400" />
-                      Last 6 Months Verified Activity
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-500 dark:text-[#A7AEC4] mb-2">
+                    <span className="flex items-center gap-1.5 min-h-[16px]">
+                      <FiGitCommit className="text-emerald-400 shrink-0" />
+                      {hoveredDay ? (
+                        <span className="text-emerald-400 font-semibold">
+                          {hoveredDay.date} • Intensity Level {hoveredDay.level}/4
+                        </span>
+                      ) : (
+                        <span>Last 6 Months Verified Activity (Hover squares)</span>
+                      )}
                     </span>
                     <div className="flex items-center gap-1">
                       <span>Less</span>
@@ -239,7 +246,10 @@ export default function ExperienceGitHub() {
                       <span>More</span>
                     </div>
                   </div>
-                  <div className="inline-flex gap-1 min-w-max">
+                  <div
+                    className="inline-flex gap-1 min-w-max"
+                    onMouseLeave={() => setHoveredDay(null)}
+                  >
                     {displayWeeks.map((week, wIdx) => (
                       <motion.div
                         key={wIdx}
@@ -252,8 +262,9 @@ export default function ExperienceGitHub() {
                         {week.map((day) => (
                           <div
                             key={day.date}
+                            onMouseEnter={() => setHoveredDay(day)}
                             title={`${day.date} — Activity level ${day.level}`}
-                            className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-[2px] transition-transform hover:scale-125 ${getLevelClass(
+                            className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-[2px] transition-transform hover:scale-125 cursor-crosshair ${getLevelClass(
                               day.level
                             )}`}
                           />

@@ -1,12 +1,32 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaEnvelope, FaLinkedinIn, FaGithub, FaCheck, FaCopy } from "react-icons/fa";
-import { FiMail } from "react-icons/fi";
+import { FiMail, FiClock } from "react-icons/fi";
 import { personalInfo } from "../data/personalInfo";
 import ContactForm from "../components/ContactForm";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
+  const [istTime, setIstTime] = useState(() =>
+    new Date().toLocaleTimeString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit"
+    })
+  );
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIstTime(
+        new Date().toLocaleTimeString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit"
+        })
+      );
+    }, 30000);
+    return () => clearInterval(timer);
+  }, []);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
@@ -32,9 +52,15 @@ export default function Contact() {
               transition={{ duration: 0.4 }}
               className="order-1 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-1 min-w-0 space-y-5 text-left relative self-end"
             >
-              <div className="section-badge">
-                <FiMail className="w-3.5 h-3.5 text-[#853BFF]" />
-                <span>Get In Touch</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="section-badge">
+                  <FiMail className="w-3.5 h-3.5 text-[#853BFF]" />
+                  <span>Get In Touch</span>
+                </div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-500 border border-emerald-500/25">
+                  <FiClock className="w-3 h-3" />
+                  <span>India • {istTime} IST</span>
+                </div>
               </div>
 
               <div className="space-y-2">

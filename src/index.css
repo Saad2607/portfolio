@@ -53,6 +53,16 @@
   100% { transform: translateY(220%); opacity: 0; }
 }
 
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes beamSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
 @layer utilities {
   /* Kinetic animated gradient text (#853BFF -> #258BFF) */
   .text-gradient-brand {
@@ -168,6 +178,43 @@
 
   .timeline-pulse {
     animation: pulseDrop 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  /* Continuous Smooth Marquee Track */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 28s linear infinite;
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  /* Animated Conic Border Beam on Hover */
+  .border-beam-wrap {
+    position: relative;
+  }
+  .border-beam-ring {
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .border-beam-wrap:hover .border-beam-ring {
+    opacity: 1;
+  }
+  .border-beam-spinner {
+    position: absolute;
+    inset: -100%;
+    background: conic-gradient(from 0deg, transparent 0deg 260deg, #853BFF 305deg, #258BFF 340deg, transparent 360deg);
+    animation: beamSpin 3.2s linear infinite;
   }
 }
 

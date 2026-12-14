@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import { ThemeProvider } from "./context/ThemeContext";
 import Navbar from "./components/Navbar";
@@ -6,6 +6,7 @@ import Footer from "./components/Footer";
 import ProjectModal from "./components/ProjectModal";
 import ScrollToTop from "./components/ScrollToTop";
 import AmbientEffects from "./components/AmbientEffects";
+import CommandPalette from "./components/CommandPalette";
 
 import Hero from "./sections/Hero";
 import AboutSkills from "./sections/AboutSkills";
@@ -16,6 +17,13 @@ import Contact from "./sections/Contact";
 function AppContent() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    const open = () => setIsPaletteOpen(true);
+    window.addEventListener("open-saad-command-palette", open);
+    return () => window.removeEventListener("open-saad-command-palette", open);
+  }, []);
 
   const handleSelectProject = (project) => {
     setSelectedProject(project);
@@ -41,7 +49,7 @@ function AppContent() {
 
       {/* Main Content */}
       <div className="relative z-10 flex flex-col min-h-screen">
-        <Navbar />
+        <Navbar onOpenCommandPalette={() => setIsPaletteOpen(true)} />
 
         <main className="flex-grow">
           <Hero />
@@ -53,6 +61,12 @@ function AppContent() {
 
         <Footer />
       </div>
+
+      <CommandPalette
+        isOpen={isPaletteOpen}
+        onClose={() => setIsPaletteOpen(false)}
+        onSelectProject={handleSelectProject}
+      />
 
       <ProjectModal
         project={selectedProject}

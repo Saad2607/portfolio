@@ -63,8 +63,13 @@ const ProjectCardItem = ({ project, idx, onSelectProject }) => (
     whileInView={{ y: 0 }}
     viewport={{ once: true, amount: 0.05 }}
     transition={{ duration: 0.35, delay: Math.min(idx * 0.05, 0.25) }}
-    className="h-full"
+    className="h-full border-beam-wrap rounded-2xl"
   >
+    {/* Rotating Laser Border Beam on Hover */}
+    <div aria-hidden="true" className="border-beam-ring z-30">
+      <div className="border-beam-spinner" />
+    </div>
+
     <TiltGlowCard
       maxTilt={4}
       glowColor="rgba(133, 59, 255, 0.16)"
