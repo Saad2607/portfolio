@@ -74,9 +74,6 @@ export default function Hero() {
                 Full-Stack{" "}
                 <span className="text-gradient-brand">Developer</span>
               </h1>
-              <p className="text-sm sm:text-base font-medium text-slate-700 dark:text-slate-200 tracking-wide">
-                {personalInfo.name}
-              </p>
             </motion.div>
 
             {/* Subtitle Description */}

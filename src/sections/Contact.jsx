@@ -22,15 +22,15 @@ export default function Contact() {
           {/* Subtle Background Glow */}
           <div className="pointer-events-none absolute -bottom-24 left-1/3 w-72 h-72 bg-[#853BFF]/15 blur-[110px] rounded-full" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-x-10 lg:gap-y-6 items-start relative z-10">
             
-            {/* LEFT SIDE — LET'S WORK TOGETHER + LINKS + PAPER PLANE */}
+            {/* 1. INTRO HEADER (Top-left on desktop, Top on mobile) */}
             <motion.div
               initial={{ y: 14 }}
               whileInView={{ y: 0 }}
               viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.4 }}
-              className="lg:col-span-5 min-w-0 space-y-5 text-left relative"
+              className="order-1 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-1 min-w-0 space-y-5 text-left relative self-end"
             >
               <div className="section-badge">
                 <FiMail className="w-3.5 h-3.5 text-[#853BFF]" />
@@ -61,18 +61,9 @@ export default function Contact() {
                   xmlns="http://www.w3.org/2000/svg"
                   className="drop-shadow-[0_10px_24px_rgba(133,59,255,0.45)]"
                 >
-                  <path
-                    d="M89 3L3 33L33 45L89 3Z"
-                    fill="url(#planeGrad1)"
-                  />
-                  <path
-                    d="M89 3L33 45L45 71L89 3Z"
-                    fill="url(#planeGrad2)"
-                  />
-                  <path
-                    d="M33 45L45 71L54 53L33 45Z"
-                    fill="#4C1D95"
-                  />
+                  <path d="M89 3L3 33L33 45L89 3Z" fill="url(#planeGrad1)" />
+                  <path d="M89 3L33 45L45 71L89 3Z" fill="url(#planeGrad2)" />
+                  <path d="M33 45L45 71L54 53L33 45Z" fill="#4C1D95" />
                   <defs>
                     <linearGradient id="planeGrad1" x1="3" y1="3" x2="89" y2="45" gradientUnits="userSpaceOnUse">
                       <stop stopColor="#853BFF" />
@@ -85,67 +76,73 @@ export default function Contact() {
                   </defs>
                 </svg>
               </motion.div>
-
-              {/* Configured Contact Links */}
-              <div className="space-y-3 pt-2">
-                <div className="surface-card rounded-xl px-4 py-3 flex items-center justify-between gap-2">
-                  <a
-                    href={personalInfo.social.email}
-                    className="flex-1 min-w-0 flex items-center gap-3 text-sm text-slate-800 dark:text-slate-200 hover:text-[#853BFF] dark:hover:text-white transition truncate"
-                  >
-                    <span className="w-8 h-8 rounded-lg bg-[#853BFF]/15 text-[#853BFF] flex items-center justify-center shrink-0">
-                      <FaEnvelope className="w-3.5 h-3.5" />
-                    </span>
-                    <span className="truncate font-medium">{personalInfo.email}</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label="Copy email address"
-                    className="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-[#0D1020] text-slate-600 dark:text-[#A7AEC4] hover:text-white border border-slate-200 dark:border-white/10 flex items-center gap-1 shrink-0"
-                  >
-                    {copied ? <FaCheck className="text-emerald-400" /> : <FaCopy />}
-                    <span>{copied ? "Copied" : "Copy"}</span>
-                  </button>
-                </div>
-
-                <div className="flex flex-wrap gap-3">
-                  <a
-                    href={personalInfo.social.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 min-w-[160px] surface-card rounded-xl px-4 py-3 flex items-center gap-3 text-sm text-slate-800 dark:text-slate-200 hover:border-[#258BFF]/50 transition"
-                  >
-                    <span className="w-8 h-8 rounded-lg bg-[#258BFF]/15 text-[#258BFF] flex items-center justify-center shrink-0">
-                      <FaLinkedinIn className="w-3.5 h-3.5" />
-                    </span>
-                    <span className="truncate font-medium">LinkedIn</span>
-                  </a>
-
-                  <a
-                    href={personalInfo.social.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 min-w-[160px] surface-card rounded-xl px-4 py-3 flex items-center gap-3 text-sm text-slate-800 dark:text-slate-200 hover:border-[#853BFF]/50 transition"
-                  >
-                    <span className="w-8 h-8 rounded-lg bg-[#853BFF]/15 text-[#853BFF] dark:text-white flex items-center justify-center shrink-0">
-                      <FaGithub className="w-3.5 h-3.5" />
-                    </span>
-                    <span className="truncate font-medium">Github</span>
-                  </a>
-                </div>
-              </div>
             </motion.div>
 
-            {/* RIGHT SIDE — CONTACT FORM */}
+            {/* 2. CONTACT FORM (Right column spanning 2 rows on desktop, Middle above links on mobile) */}
             <motion.div
               initial={{ y: 14 }}
               whileInView={{ y: 0 }}
               viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.4, delay: 0.05 }}
-              className="lg:col-span-7 min-w-0"
+              className="order-2 lg:order-none lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 min-w-0 lg:self-center"
             >
               <ContactForm />
+            </motion.div>
+
+            {/* 3. EMAIL, LINKEDIN & GITHUB LINKS (Bottom-left on desktop, Below form on mobile) */}
+            <motion.div
+              initial={{ y: 14 }}
+              whileInView={{ y: 0 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.4, delay: 0.08 }}
+              className="order-3 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-2 min-w-0 space-y-3 text-left self-start"
+            >
+              <div className="surface-card rounded-xl px-4 py-3 flex items-center justify-between gap-2">
+                <a
+                  href={personalInfo.social.email}
+                  className="flex-1 min-w-0 flex items-center gap-3 text-sm text-slate-800 dark:text-slate-200 hover:text-[#853BFF] dark:hover:text-white transition truncate"
+                >
+                  <span className="w-8 h-8 rounded-lg bg-[#853BFF]/15 text-[#853BFF] flex items-center justify-center shrink-0">
+                    <FaEnvelope className="w-3.5 h-3.5" />
+                  </span>
+                  <span className="truncate font-medium">{personalInfo.email}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-[#0D1020] text-slate-600 dark:text-[#A7AEC4] hover:text-white border border-slate-200 dark:border-white/10 flex items-center gap-1 shrink-0"
+                >
+                  {copied ? <FaCheck className="text-emerald-400" /> : <FaCopy />}
+                  <span>{copied ? "Copied" : "Copy"}</span>
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-3">
+                <a
+                  href={personalInfo.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sm:flex-1 sm:min-w-[150px] surface-card rounded-xl px-4 py-3 flex items-center gap-3 text-sm text-slate-800 dark:text-slate-200 hover:border-[#258BFF]/50 transition"
+                >
+                  <span className="w-8 h-8 rounded-lg bg-[#258BFF]/15 text-[#258BFF] flex items-center justify-center shrink-0">
+                    <FaLinkedinIn className="w-3.5 h-3.5" />
+                  </span>
+                  <span className="truncate font-medium">LinkedIn</span>
+                </a>
+
+                <a
+                  href={personalInfo.social.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sm:flex-1 sm:min-w-[150px] surface-card rounded-xl px-4 py-3 flex items-center gap-3 text-sm text-slate-800 dark:text-slate-200 hover:border-[#853BFF]/50 transition"
+                >
+                  <span className="w-8 h-8 rounded-lg bg-[#853BFF]/15 text-[#853BFF] dark:text-white flex items-center justify-center shrink-0">
+                    <FaGithub className="w-3.5 h-3.5" />
+                  </span>
+                  <span className="truncate font-medium">GitHub</span>
+                </a>
+              </div>
             </motion.div>
 
           </div>
