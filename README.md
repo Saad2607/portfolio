@@ -63,7 +63,7 @@ Configure the following in Vercel Environment Variables (or local `.env` for ser
 
 ```env
 RESEND_API_KEY=re_your_api_key_here
-MY_EMAIL=msaadbjs7@gmail.com
+MY_EMAIL=your-email@gmail.com
 ```
 
 ---
