@@ -1,164 +1,155 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { 
-  FaEnvelope, 
-  FaGithub, 
-  FaLinkedin, 
-  FaMapMarkerAlt, 
-  FaFileDownload, 
-  FaCheck, 
-  FaCopy 
-} from "react-icons/fa";
+import { FaEnvelope, FaLinkedinIn, FaGithub, FaCheck, FaCopy } from "react-icons/fa";
+import { FiMail } from "react-icons/fi";
 import { personalInfo } from "../data/personalInfo";
 import ContactForm from "../components/ContactForm";
 
 export default function Contact() {
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-28 relative scroll-mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-            <span>Connect &amp; Collaborate</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Get In Touch
-          </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-            Have a project in mind, an opportunity, or just want to chat software? Let&apos;s connect!
-          </p>
-        </div>
-
-        {/* 2-Column Glassmorphism Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
+    <section id="contact" className="py-12 sm:py-16 scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="surface-panel rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden">
           
-          {/* Left Column: Direct Info & Quick Resume (Col 1-5) */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-5 space-y-4"
-          >
-            {/* Email Card with 1-Click Copy */}
-            <div className="glass-card p-5 sm:p-6 rounded-2xl flex items-center justify-between">
-              <div className="flex items-center gap-3.5 min-w-0">
-                <div className="p-3 rounded-xl bg-rose-500/10 text-rose-500 shrink-0">
-                  <FaEnvelope className="w-5 h-5" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Email Me</div>
-                  <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
-                    {personalInfo.email}
-                  </div>
-                </div>
+          {/* Subtle Background Glow */}
+          <div className="pointer-events-none absolute -bottom-24 left-1/3 w-72 h-72 bg-[#853BFF]/15 blur-[110px] rounded-full" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+            
+            {/* LEFT SIDE — LET'S WORK TOGETHER + LINKS + PAPER PLANE */}
+            <motion.div
+              initial={{ y: 14 }}
+              whileInView={{ y: 0 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.4 }}
+              className="lg:col-span-5 min-w-0 space-y-5 text-left relative"
+            >
+              <div className="section-badge">
+                <FiMail className="w-3.5 h-3.5 text-[#853BFF]" />
+                <span>Get In Touch</span>
               </div>
-              <button
-                onClick={handleCopyEmail}
-                className="p-2.5 rounded-xl glass-pill text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white transition shrink-0 ml-2 flex items-center gap-1.5"
-                title="Copy Email to Clipboard"
+
+              <div className="space-y-2">
+                <h2 className="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white">
+                  Let&apos;s Work Together
+                </h2>
+                <p className="text-sm sm:text-base text-slate-600 dark:text-[#A7AEC4] max-w-md leading-relaxed">
+                  Have a project in mind or just want to say hi? Feel free to reach out!
+                </p>
+              </div>
+
+              {/* Subtle Animated Paper-Plane Illustration */}
+              <motion.div
+                aria-hidden="true"
+                animate={{ y: [0, -8, 0], x: [0, 6, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+                className="hidden lg:block absolute -top-2 -right-4 pointer-events-none"
               >
-                {copiedEmail ? <FaCheck className="text-emerald-500 text-xs" /> : <FaCopy className="text-xs" />}
-                <span className="hidden sm:inline">{copiedEmail ? "Copied" : "Copy"}</span>
-              </button>
-            </div>
+                <svg
+                  width="92"
+                  height="74"
+                  viewBox="0 0 92 74"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="drop-shadow-[0_10px_24px_rgba(133,59,255,0.45)]"
+                >
+                  <path
+                    d="M89 3L3 33L33 45L89 3Z"
+                    fill="url(#planeGrad1)"
+                  />
+                  <path
+                    d="M89 3L33 45L45 71L89 3Z"
+                    fill="url(#planeGrad2)"
+                  />
+                  <path
+                    d="M33 45L45 71L54 53L33 45Z"
+                    fill="#4C1D95"
+                  />
+                  <defs>
+                    <linearGradient id="planeGrad1" x1="3" y1="3" x2="89" y2="45" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#853BFF" />
+                      <stop offset="1" stopColor="#258BFF" />
+                    </linearGradient>
+                    <linearGradient id="planeGrad2" x1="33" y1="3" x2="89" y2="71" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#6D28D9" />
+                      <stop offset="1" stopColor="#1D4ED8" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </motion.div>
 
-            {/* Location & Availability Card */}
-            <div className="glass-card p-5 sm:p-6 rounded-2xl flex items-center gap-3.5">
-              <div className="p-3 rounded-xl bg-indigo-500/10 text-indigo-500 shrink-0">
-                <FaMapMarkerAlt className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Location</div>
-                <div className="text-sm font-semibold text-slate-900 dark:text-white">
-                  {personalInfo.location} (Open to Remote &amp; Relocation)
+              {/* Configured Contact Links */}
+              <div className="space-y-3 pt-2">
+                <div className="surface-card rounded-xl px-4 py-3 flex items-center justify-between gap-2">
+                  <a
+                    href={personalInfo.social.email}
+                    className="flex-1 min-w-0 flex items-center gap-3 text-sm text-slate-800 dark:text-slate-200 hover:text-[#853BFF] dark:hover:text-white transition truncate"
+                  >
+                    <span className="w-8 h-8 rounded-lg bg-[#853BFF]/15 text-[#853BFF] flex items-center justify-center shrink-0">
+                      <FaEnvelope className="w-3.5 h-3.5" />
+                    </span>
+                    <span className="truncate font-medium">{personalInfo.email}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    className="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-[#0D1020] text-slate-600 dark:text-[#A7AEC4] hover:text-white border border-slate-200 dark:border-white/10 flex items-center gap-1 shrink-0"
+                  >
+                    {copied ? <FaCheck className="text-emerald-400" /> : <FaCopy />}
+                    <span>{copied ? "Copied" : "Copy"}</span>
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href={personalInfo.social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 min-w-[160px] surface-card rounded-xl px-4 py-3 flex items-center gap-3 text-sm text-slate-800 dark:text-slate-200 hover:border-[#258BFF]/50 transition"
+                  >
+                    <span className="w-8 h-8 rounded-lg bg-[#258BFF]/15 text-[#258BFF] flex items-center justify-center shrink-0">
+                      <FaLinkedinIn className="w-3.5 h-3.5" />
+                    </span>
+                    <span className="truncate font-medium">LinkedIn</span>
+                  </a>
+
+                  <a
+                    href={personalInfo.social.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 min-w-[160px] surface-card rounded-xl px-4 py-3 flex items-center gap-3 text-sm text-slate-800 dark:text-slate-200 hover:border-[#853BFF]/50 transition"
+                  >
+                    <span className="w-8 h-8 rounded-lg bg-[#853BFF]/15 text-[#853BFF] dark:text-white flex items-center justify-center shrink-0">
+                      <FaGithub className="w-3.5 h-3.5" />
+                    </span>
+                    <span className="truncate font-medium">Github</span>
+                  </a>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
-            {/* Social Channels Card */}
-            <div className="glass-card p-5 sm:p-6 rounded-2xl space-y-3">
-              <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">
-                Professional Networks
-              </div>
-              <div className="flex flex-wrap gap-2.5">
-                <a
-                  href={personalInfo.social.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl glass-pill text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-white transition"
-                >
-                  <FaGithub className="w-4 h-4" />
-                  <span>GitHub Profile</span>
-                </a>
-                <a
-                  href={personalInfo.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl glass-pill text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-blue-500 dark:hover:text-white transition"
-                >
-                  <FaLinkedin className="w-4 h-4 text-blue-500" />
-                  <span>LinkedIn Profile</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Resume Download Glass Card */}
-            <div className="glass-card p-5 sm:p-6 rounded-2xl space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Curriculum Vitae</span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">
-                  Updated
-                </span>
-              </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400">
-                Download my full resume for a detailed view of my skills, projects, and coursework.
-              </p>
-              <a
-                href={personalInfo.resume.downloadUrl}
-                download={personalInfo.resume.filename}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-white glass-button-primary shadow-sm transition active:scale-95"
-              >
-                <FaFileDownload className="w-3.5 h-3.5" />
-                <span>Download Resume (PDF)</span>
-              </a>
-            </div>
-
-          </motion.div>
-
-          {/* Right Column: Glassmorphism Contact Form (Col 6-12) */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-7"
-          >
-            <div className="glass-card p-6 sm:p-8 rounded-3xl space-y-4">
-              <div className="border-b border-slate-200/60 dark:border-white/10 pb-3 flex items-center justify-between">
-                <h3 className="font-bold text-slate-900 dark:text-white text-base">
-                  Send a Message
-                </h3>
-                <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
-                  ● Direct Inbox Delivery
-                </span>
-              </div>
-
+            {/* RIGHT SIDE — CONTACT FORM */}
+            <motion.div
+              initial={{ y: 14 }}
+              whileInView={{ y: 0 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.4, delay: 0.05 }}
+              className="lg:col-span-7 min-w-0"
+            >
               <ContactForm />
-            </div>
-          </motion.div>
+            </motion.div>
 
+          </div>
         </div>
-
       </div>
     </section>
   );

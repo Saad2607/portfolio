@@ -12,10 +12,10 @@ const ThemeToggle = ({ className = "" }) => {
       onClick={toggleTheme}
       aria-label={`Switch to ${isDark ? "Light" : "Dark"} Mode`}
       title={`Switch to ${isDark ? "Light" : "Dark"} Mode`}
-      className={`relative p-2.5 rounded-xl border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40 shadow-sm ${
+      className={`relative w-9 h-9 rounded-full flex items-center justify-center border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#853BFF]/40 ${
         isDark
-          ? "bg-slate-900 border-slate-800 text-amber-400 hover:border-slate-700 hover:bg-slate-800"
-          : "bg-slate-100 border-slate-200 text-slate-800 hover:border-slate-300 hover:bg-slate-200"
+          ? "bg-[#121629]/85 border-white/15 text-slate-200 hover:border-[#853BFF]/60 hover:text-white"
+          : "bg-slate-100 border-slate-300 text-slate-700 hover:border-[#853BFF]/60 hover:bg-slate-200"
       } ${className}`}
     >
       <AnimatePresence mode="wait" initial={false}>
@@ -26,7 +26,7 @@ const ThemeToggle = ({ className = "" }) => {
             animate={{ opacity: 1, rotate: 0, scale: 1 }}
             exit={{ opacity: 0, rotate: 45, scale: 0.7 }}
             transition={{ duration: 0.2 }}
-            className="flex items-center justify-center text-base text-amber-400"
+            className="flex items-center justify-center text-sm text-amber-300"
           >
             <BsSunFill />
           </motion.div>
@@ -37,7 +37,7 @@ const ThemeToggle = ({ className = "" }) => {
             animate={{ opacity: 1, rotate: 0, scale: 1 }}
             exit={{ opacity: 0, rotate: -45, scale: 0.7 }}
             transition={{ duration: 0.2 }}
-            className="flex items-center justify-center text-base text-slate-700"
+            className="flex items-center justify-center text-sm text-[#853BFF]"
           >
             <BsMoonStarsFill />
           </motion.div>

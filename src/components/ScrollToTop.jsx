@@ -37,9 +37,9 @@ export default function ScrollToTop() {
           onClick={scrollToTop}
           aria-label="Scroll back to top"
           title="Back to top"
-          className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full glass-card flex items-center justify-center text-slate-200 hover:text-white border border-white/20 hover:border-indigo-400/60 shadow-xl shadow-black/40 hover:shadow-indigo-500/25 active:scale-90 transition-all group backdrop-blur-xl"
+          className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full surface-card flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-[#853BFF]/60 shadow-xl active:scale-90 transition-all group"
         >
-          <FaArrowUp className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:-translate-y-1 transition-transform duration-200 text-indigo-400 group-hover:text-white" />
+          <FaArrowUp className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:-translate-y-1 transition-transform duration-200 text-[#853BFF] dark:text-[#A78BFA]" />
         </motion.button>
       )}
     </AnimatePresence>

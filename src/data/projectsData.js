@@ -1,261 +1,267 @@
+// Centralized verified public GitHub repository configuration for Saad2607.
+// Strictly excluded: Private repositories, CBSE-Exam, Saad2607 profile repo, and this portfolio repo.
+// Rule: liveUrl is ONLY set for projects with a verified Vercel deployment. Projects not hosted on Vercel have liveUrl: null (GitHub link only).
+
 export const projectsData = [
   {
     id: "filebridge",
-    number: "01",
     title: "FileBridge",
-    subtitle: "Cross-Device Cloud & Desktop File Ecosystem",
-    category: "Full Stack",
-    featured: true,
-    badge: "Flagship Architecture",
+    subtitle: "Personal Cloud & Desktop File Ecosystem",
     description:
-      "A comprehensive high-security cloud and desktop file storage ecosystem. Engineered for seamless cross-device synchronization, granular file operations, and safe encrypted transfers with an Electron desktop companion and React web interface.",
+      "Personal file storage & transfer ecosystem across web browsers and Electron desktop with automatic folder watching and secure sharing.",
+    category: "Full Stack",
+    repoName: "FileBridge",
+    image: "/projects/filebridge.png",
+    technologies: ["React", "Electron", "Node.js", "MongoDB"],
+    githubUrl: "https://github.com/Saad2607/FileBridge",
+    liveUrl: "https://file-bridge-zeta.vercel.app",
+    featured: true,
+    year: "2026",
+    badge: "Hosted on Vercel",
     problemSolved:
-      "Bridged the gap between fragmented cloud storage and native desktop file management by delivering a unified, JWT-authenticated file hub with real-time quota metrics, trash recovery, and instant link-based sharing.",
-    technologies: ["React", "Electron", "Node.js", "Express.js", "MongoDB", "Cloudinary", "JWT", "Tailwind CSS"],
+      "Bridged fragmented cloud drives and local desktop workflows into a unified JWT-authenticated file hub with background desktop folder watching, universal media previews, and UUID share links.",
     highlights: [
-      "Cross-device file access & synchronized multi-device storage",
-      "Native Desktop application integration built with Electron",
-      "Robust JWT authentication and secure file encryption",
-      "Cloudinary integration for scalable cloud asset storage",
-      "Storage usage metrics & dynamic quota tracking visualizer",
-      "Folder hierarchy, favorites system & trash auto-recovery"
+      "Desktop Folder Watcher with automatic background file synchronization",
+      "Universal Media Preview supporting images, video/audio streaming, PDFs, and code",
+      "Secure UUID download links with optional passwords and expiration timers",
+      "Unified React 19 web client, Electron companion, Node/Express API, and MongoDB"
     ],
-    architecture: "Microservices-ready Node/Express backend with MongoDB Atlas for file metadata, Cloudinary CDN for secure binary asset delivery, and a unified React + Electron frontend client.",
-    github: "https://github.com/Saad2607/FileBridge",
-    live: "https://file-bridge-zeta.vercel.app",
-    stats: {
-      type: "Desktop + Web",
-      stack: "MERN + Electron",
-      status: "Production Ready"
-    }
+    architecture:
+      "Node.js + Express REST API backed by MongoDB Atlas for metadata, Cloudinary CDN for asset storage, and synchronized React + Electron desktop clients."
   },
   {
     id: "ecommerce",
-    number: "02",
-    title: "QuickKart E-Commerce Platform",
-    subtitle: "Scalable Full-Stack Shopping Platform with Admin Hub",
-    category: "Full Stack",
-    featured: true,
-    badge: "Enterprise MERN",
+    title: "QuickKart E-Commerce",
+    subtitle: "Full-Stack MERN Shopping Platform",
     description:
-      "A full-featured MERN e-commerce application equipped with a dedicated role-based administrative dashboard, dynamic inventory control, live shopping cart, wishlist sync, secure checkout flow, and Cloudinary media pipelines.",
+      "Modern shopping platform with luxury collections, Razorpay checkout, role-based admin hub, and last-mile delivery tracking.",
+    category: "Full Stack",
+    repoName: "E-Commerce",
+    image: "/projects/quickkart.png",
+    technologies: ["React", "Node.js", "MongoDB", "Tailwind CSS"],
+    githubUrl: "https://github.com/Saad2607/E-Commerce",
+    liveUrl: "https://quickkart-sigma.vercel.app/",
+    featured: true,
+    year: "2026",
+    badge: "Hosted on Vercel",
     problemSolved:
-      "Provided a complete end-to-end retail workflow combining lightning-fast catalog search, dynamic cart state management, automated inventory deduction, and customer order tracking in a responsive dark/light UI.",
-    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Cloudinary", "Redux/Context", "Tailwind CSS", "JWT"],
+      "Delivered a complete end-to-end e-commerce workflow combining fast category filtering, cryptographic 6-digit email OTP verification, Razorpay & COD payment flows, and delivery partner tracking.",
     highlights: [
-      "Dedicated Admin Dashboard for real-time product CRUD and stock metrics",
-      "Persistent Cart & Wishlist state with optimistic UI updates",
-      "Cloudinary multi-image upload & asset optimization pipeline",
-      "Multi-stage checkout workflow and customer order tracking system",
-      "Granular JWT role-based access control (Admins vs. Customers)",
-      "Dark Mode UI with PWA-ready responsive performance"
+      "Role-based Admin Dashboard for real-time product inventory and order analytics",
+      "Cryptographic 6-digit email OTP verification & JWT session security",
+      "Multi-channel checkout (Razorpay & COD) with automated PDF tax invoices",
+      "Delivery Partner Logistics dashboard with doorstep OTP verification"
     ],
-    architecture: "Decoupled REST API backend structured with MVC architecture, MongoDB aggregation pipelines for fast catalog filtering, and a modular React frontend with token-based session persistence.",
-    github: "https://github.com/Saad2607/E-Commerce",
-    live: "https://quickkart-sigma.vercel.app/",
-    stats: {
-      type: "Full-Stack Web App",
-      stack: "MERN + Cloudinary",
-      status: "Live Deployment"
-    }
+    architecture:
+      "Decoupled MERN MVC backend with MongoDB aggregation pipelines, Cloudinary multi-image optimization, and modular React frontend."
   },
   {
     id: "pulse-point",
-    number: "03",
-    title: "Pulse Point — Blood Bank Network",
-    subtitle: "Healthcare Emergency Inventory & Donor Management",
-    category: "Full Stack",
-    featured: true,
-    badge: "Mission Critical",
+    title: "Pulse Point",
+    subtitle: "Blood Bank & Donor Network",
     description:
-      "A mission-critical MERN healthcare application streamlining blood donor registration, emergency hospital inventory tracking, shortage alerts, and direct blood request triage between medical centers and donors.",
+      "Connecting hospitals, blood banks, and voluntary donors with real-time blood stock availability and emergency requisitions.",
+    category: "Full Stack",
+    repoName: "Blood-bank-management-system",
+    image: "/projects/pulsepoint.png",
+    technologies: ["MERN", "REST APIs", "JWT", "Tailwind CSS"],
+    githubUrl: "https://github.com/Saad2607/Blood-bank-management-system",
+    liveUrl: "https://pulse-point-sigma.vercel.app/",
+    featured: true,
+    year: "2026",
+    badge: "Hosted on Vercel",
     problemSolved:
-      "Eliminates critical delays during emergency blood transfusions by automating real-time donor availability matching, inventory expiration monitoring, and hospital blood request dispatching.",
-    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "Tailwind CSS", "JWT"],
+      "Eliminates critical coordination delays during blood emergencies through centralized blood unit availability lookup, hospital requisition workflows, and voluntary donor appointment scheduling.",
     highlights: [
-      "Real-time blood group inventory tracking (A+, B+, O+, AB+, and rare types)",
-      "Automated donor eligibility verification & donation history logs",
-      "Emergency blood request dispatch and hospital coordination dashboard",
-      "Secure authentication & role-based medical portal permissions",
-      "Detailed visual reporting on inventory levels and deficit warnings"
+      "Real-time blood group availability directory by component type and city",
+      "Voluntary donor registration, eligibility guide, and donation history logs",
+      "Hospital requisition dispatch portal with role-based access control",
+      "Live unit metrics and verified blood bank coordination dashboard"
     ],
-    architecture: "RESTful API endpoints secured with JWT authentication, MongoDB schemas designed for transactional donor-request linking, and a responsive React dashboard for medical personnel.",
-    github: "https://github.com/Saad2607/Blood-bank-management-system",
-    live: "https://pulse-point-sigma.vercel.app/",
-    stats: {
-      type: "Healthcare System",
-      stack: "MERN Stack",
-      status: "Live Deployment"
-    }
+    architecture:
+      "Express.js REST API secured with JWT tokens, MongoDB schemas linking blood banks, hospitals, and donors, and a responsive React 18 interface."
   },
   {
     id: "peoplepay360",
-    number: "04",
-    title: "PeoplePay360 — HR & Payroll Platform",
-    subtitle: "Enterprise Workforce, Attendance & Payroll Engine",
-    category: "Full Stack",
-    featured: false,
-    badge: "Enterprise ERP",
+    title: "PeoplePay360",
+    subtitle: "HR & Payroll Management Platform",
     description:
-      "A production-grade, modular, full-stack HR and Payroll Management Platform built on the MERN stack. Unifies organizational hierarchy, employee lifecycle, biometric and geofenced attendance, leave accounting, sequential formula-driven salary rules, 3-step payrun execution, pre-disbursement audit checks, and vector PDF payslips.",
+      "Enterprise MERN workforce platform unifying attendance tracking, formula-driven salary rules, 3-step payruns, and PDF payslips.",
+    category: "Full Stack",
+    repoName: "PeoplePay360-HR-Payroll",
+    image: "/projects/peoplepay360.png",
+    technologies: ["React 18", "Node.js", "Express", "MongoDB"],
+    githubUrl: "https://github.com/Saad2607/PeoplePay360-HR-Payroll",
+    liveUrl: "https://people-pay360-hr-payroll-two.vercel.app",
+    featured: true,
+    year: "2026",
+    badge: "Hosted on Vercel",
     problemSolved:
-      "Replaces error-prone manual spreadsheets and fragmented tools with an automated compliance-ready MERN platform that computes net salaries with custom rule sequencing, enforces geofenced check-ins, and generates downloadable PDF payslips.",
-    technologies: ["React 18", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "JWT", "REST APIs"],
+      "Replaces manual HR spreadsheets with a modular payroll engine featuring sequential formula-driven salary computation, biometric/geofenced attendance, validation audits, and downloadable vector PDF payslips.",
     highlights: [
-      "Sequential formula-driven salary rule computation engine with tax deductions",
-      "Biometric & geofenced employee attendance tracking with leave balance lifecycle",
-      "3-step payrun execution workflow with pre-disbursement audit validation checks",
-      "Automated vector PDF payslip generation and employee self-service portal",
-      "Role-based access control (RBAC) across HR Admins, Payroll Officers, and Employees"
+      "Sequential formula-driven salary rule computation and tax deductions",
+      "Biometric & geofenced attendance tracking with automated leave accounting",
+      "3-step payrun execution workflow with pre-disbursement validation audits",
+      "Multi-role RBAC portal (System Admin, HR Director, CFO, Employee Self-Service)"
     ],
-    architecture: "Modular MVC architecture with Express REST endpoints, MongoDB schemas for contracts, attendance logs, and payruns, and a responsive React 18 client.",
-    github: "https://github.com/Saad2607/PeoplePay360-HR-Payroll",
-    live: "https://people-pay360-hr-payroll-two.vercel.app",
-    stats: {
-      type: "Enterprise ERP",
-      stack: "MERN + PDFKit",
-      status: "Live Deployment"
-    }
+    architecture:
+      "Modular Express MVC architecture with MongoDB schemas for employee contracts, attendance logs, and audit-checked payruns paired with React 18."
+  },
+  {
+    id: "secure-file-vault",
+    title: "Secure File Vault",
+    subtitle: "MERN Cloud File Storage App",
+    description:
+      "Cloud-based file storage platform featuring JWT authentication, file previews, favorites, trash recovery, and shareable links.",
+    category: "Full Stack",
+    repoName: "secure-file-vault",
+    image: "/projects/securefilevault.png",
+    technologies: ["React", "Node.js", "MongoDB", "JWT"],
+    githubUrl: "https://github.com/Saad2607/secure-file-vault",
+    liveUrl: "https://secure-file-vault-rouge.vercel.app",
+    featured: false,
+    year: "2026",
+    badge: "Hosted on Vercel",
+    problemSolved:
+      "Built a clean Google Drive-inspired web vault enabling secure file upload/download, image and PDF previews, storage usage analytics, and shareable file links.",
+    highlights: [
+      "JWT-authenticated user accounts with avatar and profile management",
+      "Upload, preview (images & PDFs), star favorites, and trash/restore workflows",
+      "Shareable file links and visual storage capacity usage tracker",
+      "Cloud storage asset handling backed by Express.js and MongoDB"
+    ],
+    architecture:
+      "MERN web application with JWT middleware, secure file endpoints, and responsive cloud dashboard."
   },
   {
     id: "transit-ops",
-    number: "05",
-    title: "TransitOps — Smart Transport Platform",
-    subtitle: "Fleet Logistics & Transit Operations Management",
-    category: "Full Stack",
-    featured: false,
-    badge: "Logistics Platform",
+    title: "TransitOps",
+    subtitle: "Smart Transport Operations Platform",
     description:
-      "A smart transit operations and fleet management platform engineered for route optimization, vehicle dispatch, driver shift scheduling, maintenance logging, fuel tracking, and real-time operational telemetry.",
+      "MERN-stack fleet management platform for dispatch, asset tracking, compliance, maintenance, and fuel/expense logging in INR.",
+    category: "Full Stack",
+    repoName: "TransitOps-Smart-Transport-Operations-Platform",
+    image: null,
+    technologies: ["React", "Node.js", "Express", "PostgreSQL"],
+    githubUrl: "https://github.com/Saad2607/TransitOps-Smart-Transport-Operations-Platform",
+    liveUrl: null,
+    featured: false,
+    year: "2026",
+    badge: "GitHub Repository",
     problemSolved:
-      "Streamlines transport operations with automated vehicle dispatch, driver shift allocation, maintenance scheduling, and real-time fuel and expense tracking in Indian Rupees (INR / ₹).",
-    technologies: ["React.js", "Node.js", "Express.js", "PostgreSQL", "REST APIs", "Tailwind CSS", "JWT"],
+      "Streamlines fleet operations with role-based access for Fleet Managers, Drivers, Safety Officers, and Financial Analysts alongside INR expense tracking.",
     highlights: [
-      "Backend Auth & Fleet API with JWT authentication and granular RBAC middleware",
-      "Vehicle & driver CRUD, maintenance scheduling, and fuel expense logging",
-      "Live vehicle status telemetry and trip dispatch & completion workflows",
-      "Comprehensive Postman collections and integration test suites"
+      "Fleet dispatch, vehicle & driver management, and live asset status tracking",
+      "Maintenance scheduling, safety compliance logs, and fuel expense telemetry",
+      "Role-based access control (RBAC) with JWT authentication",
+      "Backend REST APIs paired with relational PostgreSQL persistence"
     ],
-    architecture: "Decoupled Node/Express backend with RBAC middleware, relational PostgreSQL schema migrations, and a responsive React management interface.",
-    github: "https://github.com/Saad2607/TransitOps-Smart-Transport-Operations-Platform",
-    live: "https://github.com/Saad2607/TransitOps-Smart-Transport-Operations-Platform",
-    stats: {
-      type: "Logistics SaaS",
-      stack: "MERN + PostgreSQL",
-      status: "Active Repository"
-    }
+    architecture:
+      "Modular Express REST backend with PostgreSQL schemas, RBAC middleware, and React management interface."
   },
   {
     id: "traveloop",
-    number: "06",
-    title: "Traveloop — Odoo Hackathon Project",
-    subtitle: "Automated Tour & Travel Booking Experience",
-    category: "React",
-    featured: false,
-    badge: "Hackathon Project",
+    title: "Traveloop",
+    subtitle: "India-First Travel Planner",
     description:
-      "An innovative travel and tour management platform created for the Odoo Hackathon. Features custom itinerary builders, multi-destination booking pipelines, and interactive destination guides.",
+      "Full-stack travel planning platform built for Odoo Hackathon with itinerary builder, budget charts, packing lists, and trip sharing.",
+    category: "Web & POS",
+    repoName: "Traveloop-odoo-hackathon",
+    image: null,
+    technologies: ["React", "JavaScript", "Node.js", "Tailwind CSS"],
+    githubUrl: "https://github.com/Saad2607/Traveloop-odoo-hackathon",
+    liveUrl: null,
+    featured: false,
+    year: "2026",
+    badge: "GitHub Repository",
     problemSolved:
-      "Rapidly prototyped a fluid travel commerce experience that simplifies multi-destination vacation planning and inquiry booking under hackathon sprint conditions.",
-    technologies: ["React.js", "JavaScript", "Node.js", "REST APIs", "Tailwind CSS", "Docker"],
+      "Simplifies multi-stop vacation planning for Indian travelers with INR budget charts, packing checklists, and read-only public itinerary links.",
     highlights: [
-      "Custom itinerary builder with dynamic destination pricing",
-      "Streamlined travel package inquiry and customer reservation pipeline",
-      "Full Docker containerization with docker-compose environment",
-      "Interactive media gallery for destination discovery"
+      "Custom itinerary builder with reorderable stops and activity timeline",
+      "Interactive budget tracking charts and trip packing list management",
+      "Public read-only shared itinerary pages via clean URL slugs",
+      "User authentication with cover photo uploads and profile settings"
     ],
-    architecture: "Modular React frontend with rapid-response REST endpoints designed for quick booking state transactions.",
-    github: "https://github.com/Saad2607/Traveloop-odoo-hackathon",
-    live: "https://github.com/Saad2607/Traveloop-odoo-hackathon",
-    stats: {
-      type: "Hackathon Prototype",
-      stack: "React + Node.js",
-      status: "Hackathon Deliverable"
-    }
+    architecture:
+      "Full-stack React and Node.js travel platform with INR formatting and modular API routes."
   },
   {
     id: "odoo-cafe-pos",
-    number: "07",
-    title: "Odoo Cafe POS",
-    subtitle: "High-Speed Point of Sale System",
-    category: "React",
-    featured: false,
-    badge: "Commercial POS",
+    title: "Brivio Cafe POS",
+    subtitle: "Odoo Cafe Point of Sale System",
     description:
-      "A fast, modern Point of Sale (POS) system built with TypeScript and React, tailored for cafes and restaurant operations with table management, rapid order entry, and live kitchen order routing.",
+      "Full-stack Point of Sale system for cafe and restaurant operations featuring table floor plans, 500+ menu items, and kitchen sync.",
+    category: "Web & POS",
+    repoName: "odoo-cafe-pos",
+    image: null,
+    technologies: ["TypeScript", "React", "Node.js", "Tailwind CSS"],
+    githubUrl: "https://github.com/Saad2607/odoo-cafe-pos",
+    liveUrl: null,
+    featured: false,
+    year: "2026",
+    badge: "GitHub Repository",
     problemSolved:
-      "Accelerates cafe checkout counter operations with an intuitive touch-friendly terminal that tracks orders, calculates taxes/bills, and updates item stock in real time.",
-    technologies: ["TypeScript", "React.js", "Node.js", "REST APIs", "Tailwind CSS"],
+      "Digitizes end-to-end cafe workflows across Admin analytics, Cashier floor plan ordering, payment checkout, and live kitchen ticket coordination.",
     highlights: [
-      "High-speed keyboard & touch-friendly order input interface",
-      "Table management, item modifiers, and split-bill calculation",
-      "Live kitchen ticket routing and order queue states",
-      "Daily revenue reporting and sales analytics"
+      "Interactive floor plan and table management with high-speed order entry",
+      "Support for a 500+ item mega menu with categories and modifiers",
+      "Real-time kitchen order routing and live operational status tracking",
+      "Dedicated Admin panel for discounts, staff, reports, and business metrics"
     ],
-    architecture: "Type-safe TypeScript codebase with optimized local caching for instant order processing without UI lag.",
-    github: "https://github.com/Saad2607/odoo-cafe-pos",
-    live: "https://github.com/Saad2607/odoo-cafe-pos",
-    stats: {
-      type: "Commercial POS",
-      stack: "TypeScript + React",
-      status: "Active Codebase"
-    }
+    architecture:
+      "TypeScript + React frontend paired with a Node.js backend built for rapid counter POS operations."
   },
   {
     id: "cake-shop-app",
-    number: "08",
-    title: "Sweet Delights — Cake Shop Mobile App",
-    subtitle: "Full-Stack Bakery Mobile Store & Admin App",
-    category: "Mobile",
-    featured: false,
-    badge: "Mobile & Backend",
+    title: "Sweet Delights",
+    subtitle: "Artisan Cake Boutique Mobile App",
     description:
-      "Order handcrafted cakes from your phone — browse the menu, customize cake flavor and size, pay with UPI or cash on delivery, and track orders until delivery. Backed by an Express and MongoDB backend with an integrated mobile admin mode.",
+      "Flutter mobile cake store & delivery app with 2D/3D cake customization, midnight delivery scheduling, and OTP tracking.",
+    category: "Mobile",
+    repoName: "cake-shop-app",
+    image: null,
+    technologies: ["Flutter", "Dart", "Node.js", "MongoDB"],
+    githubUrl: "https://github.com/Saad2607/cake-shop-app",
+    liveUrl: null,
+    featured: false,
+    year: "2026",
+    badge: "GitHub Repository",
     problemSolved:
-      "Provides bakery customers with a delightful mobile shopping journey including item personalization, while giving bakery staff an integrated mobile admin portal to manage inventory and update order status in real time.",
-    technologies: ["Flutter", "Dart", "Node.js", "Express.js", "MongoDB", "REST APIs"],
+      "Delivers an interactive bakery shopping experience in Flutter with custom cake flavor/tier personalization, integrated admin mode, and OTP delivery handover.",
     highlights: [
-      "Customer app with cake customization (size, flavor, custom message), cart, and UPI/COD checkout",
-      "Admin app mode for live order status updates and cake catalog management",
-      "Real-time order delivery tracking, ETA calculation, and post-delivery ratings",
-      "REST backend with JWT authentication and public product sharing links"
+      "Guest browsing and interactive 2D/3D cake customization with icing notes",
+      "Midnight delivery scheduling and 4-digit OTP doorstep delivery tracking",
+      "Integrated mobile Admin portal for catalog and live order management",
+      "Express.js & MongoDB Atlas REST backend with UPI/COD checkout"
     ],
-    architecture: "Cross-platform Flutter application backed by an Express/MongoDB REST API server with JWT authentication.",
-    github: "https://github.com/Saad2607/cake-shop-app",
-    live: "https://github.com/Saad2607/cake-shop-app",
-    stats: {
-      type: "Mobile + Backend",
-      stack: "Flutter + Node.js + MongoDB",
-      status: "Mobile Deliverable"
-    }
+    architecture:
+      "Flutter Material 3 cross-platform mobile client connected to a Node.js, Express, and MongoDB Atlas REST API."
   },
   {
     id: "interior-design",
-    number: "09",
-    title: "LuxeSpace Interior Showcase",
-    subtitle: "Modern Architectural & Design Portal",
-    category: "React",
-    featured: false,
-    badge: "UI/UX Experience",
+    title: "LuxeSpace Interior Design",
+    subtitle: "Architectural & Interior Showcase",
     description:
-      "A visual-centric, responsive web portfolio designed for modern interior design concepts. Emphasizes clean spatial layout, dynamic image galleries, and smooth navigation.",
+      "Responsive web showcase crafted for modern residential interior design concepts with curated room galleries and appointment UI.",
+    category: "Web & POS",
+    repoName: "interior-designing",
+    image: "/projects/interior.png",
+    technologies: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
+    githubUrl: "https://github.com/Saad2607/interior-designing",
+    liveUrl: null,
+    featured: false,
+    year: "2024",
+    badge: "GitHub Repository",
     problemSolved:
-      "Created an immersive digital showroom for architectural spaces with fluid micro-interactions and mobile-first responsive presentation.",
-    technologies: ["HTML5", "CSS3", "JavaScript", "Responsive UI/UX"],
+      "Created a clean, visual-first architectural showroom featuring curated interior room collections, responsive grids, and consultation booking UI.",
     highlights: [
-      "Modern editorial layout with high-resolution visual curation",
-      "Responsive multi-column grid adapting from mobile to widescreen",
-      "Smooth interactive project filtering and lightbox previews"
+      "Visual showcase layout highlighting modern residential spaces",
+      "Responsive multi-column CSS Grid & Flexbox room design gallery",
+      "Interactive navigation across Home, Designs, Why Us, and Appointments"
     ],
-    architecture: "Semantic HTML5 architecture with modular CSS Grid/Flexbox layouts and custom JavaScript for fluid client-side interaction.",
-    github: "https://github.com/Saad2607/interior-designing",
-    live: "https://saad2607.github.io/interior-designing/",
-    stats: {
-      type: "UI/UX Showcase",
-      stack: "JavaScript + CSS3",
-      status: "Live Deployment"
-    }
+    architecture:
+      "Semantic HTML5, modular CSS3 layouts, and vanilla JavaScript interactions."
   }
 ];
 
-export const projectCategories = ["All", "Full Stack", "React", "Mobile"];
+export const projectCategories = ["All", "Full Stack", "Web & POS", "Mobile"];

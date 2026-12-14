@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaPaperPlane, FaCheckCircle, FaExclamationCircle, FaSpinner, FaEnvelope } from "react-icons/fa";
+import { FaPaperPlane, FaCheckCircle, FaExclamationCircle, FaSpinner, FaUser, FaEnvelope, FaTag } from "react-icons/fa";
 import { personalInfo } from "../data/personalInfo";
 
 const ContactForm = () => {
@@ -26,15 +26,11 @@ const ContactForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Spam honeypot check
-    if (formData.botcheck) {
-      return;
-    }
+    if (formData.botcheck) return;
 
-    // Client validation
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setStatus("error");
-      setErrorMessage("Please complete all required fields (Name, Email, Message).");
+      setErrorMessage("Please complete all required fields (Name, Email, and Message).");
       return;
     }
 
@@ -49,7 +45,6 @@ const ContactForm = () => {
     setErrorMessage("");
 
     try {
-      // Send directly via Serverless API Function (/api/contact)
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
@@ -71,60 +66,48 @@ const ContactForm = () => {
         setStatus("success");
         setFormData({ name: "", email: "", subject: "", message: "", botcheck: "" });
       } else {
-        throw new Error(data.message || "Failed to dispatch email. Please try again or email directly.");
+        setStatus("error");
+        setErrorMessage(
+          data.message || `Email service unavailable (${response.status}). Please reach out directly via email.`
+        );
       }
-    } catch (err) {
-      console.error("Contact Form Submission error:", err);
+    } catch {
       setStatus("error");
-      setErrorMessage(
-        err.message || `Unable to send message right now. You can email me directly at ${personalInfo.email}`
-      );
+      setErrorMessage("Network error while sending message. Please try again or email directly.");
     }
   };
 
   return (
-    <div className="w-full rounded-2xl sm:rounded-3xl bg-white/90 dark:bg-[#0c101d]/90 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 p-5 sm:p-8 md:p-10 text-left shadow-lg dark:shadow-2xl relative overflow-hidden">
-      {/* Top subtle highlight */}
-      <div className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent pointer-events-none" />
-
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Send a Direct Message</h3>
-        <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-300 dark:border-indigo-500/20 font-medium">
-          Direct Inbox
-        </span>
-      </div>
-
-      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-5 sm:mb-6 leading-relaxed">
-        Have a project in mind, an engineering role, or want to discuss full-stack architecture? Let's connect.
-      </p>
-
+    <div className="w-full">
       <AnimatePresence mode="wait">
         {status === "success" ? (
           <motion.div
-            key="success-box"
-            initial={{ opacity: 0, scale: 0.95 }}
+            key="contact-success"
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            className="p-5 sm:p-8 rounded-2xl bg-emerald-50 border border-emerald-200 dark:bg-emerald-500/10 dark:border-emerald-500/20 text-center"
+            exit={{ opacity: 0, scale: 0.96 }}
+            className="surface-card rounded-2xl p-6 sm:p-8 text-center space-y-4 border-emerald-500/30"
           >
-            <FaCheckCircle className="text-emerald-600 dark:text-emerald-400 text-3xl sm:text-4xl mx-auto mb-3" />
-            <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">Message Dispatched!</h4>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-5 max-w-md mx-auto leading-relaxed">
-              Thank you for reaching out. Your message has been sent to my inbox and I will get back to you promptly.
-            </p>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3">
+            <FaCheckCircle className="text-emerald-400 text-4xl mx-auto" />
+            <div>
+              <h4 className="text-lg font-bold text-slate-900 dark:text-white">Message Sent!</h4>
+              <p className="text-sm text-slate-600 dark:text-[#A7AEC4] mt-1 max-w-md mx-auto">
+                Thank you for reaching out. Your inquiry has been delivered to my inbox and I will reply promptly.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <button
+                type="button"
                 onClick={() => setStatus("idle")}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm text-center"
+                className="px-5 py-2.5 rounded-full text-xs font-semibold text-white btn-gradient-primary"
               >
                 Send Another Message
               </button>
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-700 hover:text-slate-900 bg-white border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 dark:hover:text-white transition text-center"
+                className="px-4 py-2.5 rounded-full text-xs font-semibold text-slate-800 dark:text-white btn-glass-outline"
               >
-                <FaEnvelope className="text-xs text-indigo-500" />
-                <span>Open in Email App</span>
+                Open Email Client
               </a>
             </div>
           </motion.div>
@@ -135,115 +118,126 @@ const ContactForm = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onSubmit={handleSubmit}
-            className="space-y-4"
+            className="space-y-3.5"
+            noValidate
           >
             {/* Spam Honeypot */}
             <input
               type="checkbox"
               name="botcheck"
-              checked={formData.botcheck}
+              checked={Boolean(formData.botcheck)}
               onChange={handleChange}
               className="hidden"
-              style={{ display: "none" }}
               tabIndex={-1}
               autoComplete="off"
+              aria-hidden="true"
             />
 
             {status === "error" && (
-              <div className="p-3 sm:p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 dark:bg-rose-500/10 dark:border-rose-500/20 dark:text-rose-400 text-xs flex items-start gap-2.5">
+              <div
+                role="alert"
+                className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 dark:text-rose-300 text-xs flex items-start gap-2.5"
+              >
                 <FaExclamationCircle className="text-sm shrink-0 mt-0.5" />
-                <div className="flex-1 leading-relaxed">
-                  <span>{errorMessage}</span>
-                </div>
+                <span>{errorMessage}</span>
               </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-              <div>
-                <label htmlFor="name" className="block text-xs font-mono text-slate-300 mb-1 font-medium">
-                  Your Name <span className="text-indigo-400">*</span>
+            {/* 2-Column Row: Your Name + Your Email */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="relative">
+                <label htmlFor="contact-name" className="sr-only">
+                  Your Name
                 </label>
+                <FaUser className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-[#A7AEC4] text-xs pointer-events-none" />
                 <input
+                  id="contact-name"
                   type="text"
-                  id="name"
                   name="name"
                   required
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="e.g. Alex Johnson"
+                  placeholder="Your Name"
                   disabled={status === "loading"}
-                  className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl glass-pill focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 text-sm text-white placeholder-slate-500 outline-none transition disabled:opacity-60"
+                  className="w-full pl-9 pr-4 py-3 rounded-xl surface-card text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#A7AEC4] focus:outline-none focus:border-[#853BFF] transition"
                 />
               </div>
 
-              <div>
-                <label htmlFor="email" className="block text-xs font-mono text-slate-300 mb-1 font-medium">
-                  Your Email <span className="text-indigo-400">*</span>
+              <div className="relative">
+                <label htmlFor="contact-email" className="sr-only">
+                  Your Email
                 </label>
+                <FaEnvelope className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-[#A7AEC4] text-xs pointer-events-none" />
                 <input
+                  id="contact-email"
                   type="email"
-                  id="email"
                   name="email"
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="alex@example.com"
+                  placeholder="Your Email"
                   disabled={status === "loading"}
-                  className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl glass-pill focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 text-sm text-white placeholder-slate-500 outline-none transition disabled:opacity-60"
+                  className="w-full pl-9 pr-4 py-3 rounded-xl surface-card text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#A7AEC4] focus:outline-none focus:border-[#853BFF] transition"
                 />
               </div>
             </div>
 
-            <div>
-              <label htmlFor="subject" className="block text-xs font-mono text-slate-300 mb-1 font-medium">
+            {/* Subject Row */}
+            <div className="relative">
+              <label htmlFor="contact-subject" className="sr-only">
                 Subject
               </label>
+              <FaTag className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-[#A7AEC4] text-xs pointer-events-none" />
               <input
+                id="contact-subject"
                 type="text"
-                id="subject"
                 name="subject"
                 value={formData.subject}
                 onChange={handleChange}
-                placeholder="e.g. Full-Stack Opportunity / Project Inquiry"
+                placeholder="Subject"
                 disabled={status === "loading"}
-                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl glass-pill focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 text-sm text-white placeholder-slate-500 outline-none transition disabled:opacity-60"
+                className="w-full pl-9 pr-4 py-3 rounded-xl surface-card text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#A7AEC4] focus:outline-none focus:border-[#853BFF] transition"
               />
             </div>
 
+            {/* Message Textarea */}
             <div>
-              <label htmlFor="message" className="block text-xs font-mono text-slate-300 mb-1 font-medium">
-                Message <span className="text-indigo-400">*</span>
+              <label htmlFor="contact-message" className="sr-only">
+                Your Message
               </label>
               <textarea
-                id="message"
+                id="contact-message"
                 name="message"
                 required
                 rows={4}
                 value={formData.message}
                 onChange={handleChange}
-                placeholder="Tell me about your project, role, or inquiry..."
+                placeholder="Your Message..."
                 disabled={status === "loading"}
-                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl glass-pill focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 text-sm text-white placeholder-slate-500 outline-none transition resize-none disabled:opacity-60"
+                className="w-full p-3.5 rounded-xl surface-card text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#A7AEC4] focus:outline-none focus:border-[#853BFF] transition resize-none"
               />
             </div>
 
-            <button
-              type="submit"
-              disabled={status === "loading"}
-              className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-semibold text-sm text-white glass-button-primary disabled:opacity-50 transition-all shadow-lg active:scale-[0.99] text-center"
-            >
-              {status === "loading" ? (
-                <>
-                  <FaSpinner className="animate-spin text-sm" />
-                  <span>Transmitting Message...</span>
-                </>
-              ) : (
-                <>
-                  <FaPaperPlane className="text-xs" />
-                  <span>Send Message</span>
-                </>
-              )}
-            </button>
+            {/* Right-aligned Send Message CTA */}
+            <div className="flex justify-end pt-1">
+              <button
+                type="submit"
+                disabled={status === "loading"}
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full text-sm font-semibold text-white btn-gradient-primary disabled:opacity-60 active:scale-95"
+              >
+                {status === "loading" ? (
+                  <>
+                    <FaSpinner className="animate-spin text-sm" />
+                    <span>Sending...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Send Message</span>
+                    <FaPaperPlane className="text-xs" />
+                  </>
+                )}
+              </button>
+            </div>
           </motion.form>
         )}
       </AnimatePresence>

@@ -1,148 +1,133 @@
-import { motion } from "framer-motion";
-import { TypeAnimation } from "react-type-animation";
-import { 
-  FaGithub, 
-  FaLinkedin, 
-  FaEnvelope, 
-  FaFileAlt, 
-  FaReact, 
-  FaNodeJs 
-} from "react-icons/fa";
-import { SiMongodb, SiFlutter, SiElectron } from "react-icons/si";
-import { FiArrowRight, FiDownload, FiCheckCircle } from "react-icons/fi";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaGithub, FaLinkedinIn, FaEnvelope, FaReact, FaNodeJs } from "react-icons/fa";
+import { SiMongodb } from "react-icons/si";
+import { FiArrowRight, FiMail, FiChevronDown } from "react-icons/fi";
+import heroWorkspaceImg from "../assets/hero-workspace.jpg";
+import TiltGlowCard from "../components/TiltGlowCard";
 import { personalInfo } from "../data/personalInfo";
 
-export default function Hero() {
-  const scrollToProjects = (e) => {
-    e.preventDefault();
-    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-  };
+const buildingItems = [
+  "Scalable MERN Systems ✨",
+  "Electron Desktop Sync ⚡",
+  "Secure JWT & REST APIs 🔐"
+];
 
-  const scrollToContact = (e) => {
-    e.preventDefault();
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+export default function Hero() {
+  const [buildIdx, setBuildIdx] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setBuildIdx((prev) => (prev + 1) % buildingItems.length);
+    }, 3200);
+    return () => clearInterval(interval);
+  }, []);
+
+  const scrollToSection = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section id="home" className="relative pt-32 sm:pt-40 pb-20 sm:pb-28 overflow-hidden">
+    <section
+      id="home"
+      className="relative pt-24 sm:pt-28 lg:pt-32 pb-12 sm:pb-16 overflow-hidden"
+    >
+      {/* Subtle Ambient Background Lighting */}
+      <div className="pointer-events-none absolute top-0 right-0 w-[480px] h-[480px] bg-[#853BFF]/15 blur-[140px] rounded-full -z-10" />
+      <div className="pointer-events-none absolute top-24 left-0 w-[340px] h-[340px] bg-[#258BFF]/10 blur-[130px] rounded-full -z-10" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
           
-          {/* Left Column: Greeting, Headline, Role & CTAs (Col 1-7) */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-7 text-left">
+          {/* Left Column: Intro, Heading, CTA Buttons, Social Icons */}
+          <div className="lg:col-span-6 min-w-0 space-y-5 sm:space-y-6 text-left z-10">
             
-            {/* Status Pill Badge */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
+            {/* Welcome Pill Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-pill text-xs font-medium text-slate-700 dark:text-slate-200"
+              className="section-badge"
             >
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-              </span>
-              <span>Available for Full-Stack &amp; Software Roles</span>
+              <motion.span
+                aria-hidden="true"
+                animate={{ rotate: [0, 18, -10, 18, 0] }}
+                transition={{ duration: 1.8, repeat: Infinity, repeatDelay: 3 }}
+                className="inline-block origin-bottom-right"
+              >
+                👋
+              </motion.span>
+              <span>{personalInfo.status}</span>
             </motion.div>
 
-            {/* Main Greeting & Name */}
+            {/* Main Hero Heading */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="space-y-3"
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="space-y-2"
             >
-              <h2 className="text-lg sm:text-xl font-medium text-indigo-600 dark:text-indigo-400">
-                Hi there, I&apos;m
-              </h2>
-              <h1 className="text-4xl sm:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.1]">
-                {personalInfo.name}
+              <h1 className="text-3xl sm:text-5xl xl:text-[54px] font-display font-extrabold tracking-tight leading-[1.12] text-slate-900 dark:text-white break-words">
+                Hi, I&apos;m{" "}
+                <span className="text-gradient-brand">{personalInfo.shortName}</span>
+                <br />
+                Full-Stack{" "}
+                <span className="text-gradient-brand">Developer</span>
               </h1>
-              
-              {/* Animated Typewriter Title */}
-              <div className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-700 dark:text-slate-300 min-h-[38px] flex items-center">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500">
-                  <TypeAnimation
-                    sequence={[
-                      "Full-Stack Developer (MERN)",
-                      1800,
-                      "React & Node.js Specialist",
-                      1800,
-                      "Cross-Platform Flutter & Electron Dev",
-                      1800,
-                      "RESTful API & Database Architect",
-                      1800,
-                    ]}
-                    wrapper="span"
-                    speed={50}
-                    repeat={Infinity}
-                  />
-                </span>
-              </div>
+              <p className="text-sm sm:text-base font-medium text-slate-700 dark:text-slate-200 tracking-wide">
+                {personalInfo.name}
+              </p>
             </motion.div>
 
-            {/* Bio Paragraph */}
+            {/* Subtitle Description */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl"
+              transition={{ duration: 0.45, delay: 0.16 }}
+              className="text-sm sm:text-base lg:text-lg text-slate-600 dark:text-[#A7AEC4] leading-relaxed max-w-xl"
             >
-              {personalInfo.tagline} Experienced in building production web applications, desktop ecosystems, and mobile apps with clean architecture, robust APIs, and polished user experiences.
+              {personalInfo.tagline}
             </motion.p>
 
-            {/* Action Buttons Row */}
+            {/* Primary & Secondary Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="flex flex-wrap items-center gap-3.5 pt-2"
+              transition={{ duration: 0.45, delay: 0.24 }}
+              className="flex flex-wrap items-center gap-3 pt-1"
             >
-              <a
-                href="#projects"
-                onClick={scrollToProjects}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white glass-button-primary shadow-lg transition active:scale-95 group"
+              <button
+                type="button"
+                onClick={() => scrollToSection("projects")}
+                className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white btn-gradient-primary active:scale-95 group"
               >
-                <span>View My Work</span>
+                <span>View My Projects</span>
                 <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
+              </button>
 
-              <a
-                href="#contact"
-                onClick={scrollToContact}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-slate-800 dark:text-slate-100 glass-button-secondary transition active:scale-95"
+              <button
+                type="button"
+                onClick={() => scrollToSection("contact")}
+                className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-semibold text-slate-800 dark:text-white btn-glass-outline active:scale-95"
               >
-                <FaEnvelope className="text-indigo-500 text-xs" />
                 <span>Contact Me</span>
-              </a>
-
-              <a
-                href={personalInfo.resume.downloadUrl}
-                download={personalInfo.resume.filename}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm text-slate-700 dark:text-slate-200 glass-button-secondary transition active:scale-95"
-              >
-                <FiDownload className="text-indigo-500" />
-                <span>Resume</span>
-              </a>
+                <FiMail className="w-4 h-4 text-[#853BFF] dark:text-[#A7AEC4]" />
+              </button>
             </motion.div>
 
-            {/* Social Icons Bar */}
+            {/* Actual Configured Social Links */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="flex items-center gap-3 pt-2"
+              transition={{ duration: 0.45, delay: 0.32 }}
+              className="flex items-center gap-3 pt-1"
             >
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">
-                Find me on:
-              </span>
               <a
                 href={personalInfo.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl glass-pill text-slate-700 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-white transition hover:scale-105"
                 aria-label="GitHub Profile"
+                className="w-10 h-10 rounded-xl surface-card flex items-center justify-center text-slate-700 hover:text-[#853BFF] dark:text-[#A7AEC4] dark:hover:text-white hover:border-[#853BFF]/50 transition-all hover:-translate-y-1"
               >
                 <FaGithub className="w-4 h-4" />
               </a>
@@ -150,117 +135,135 @@ export default function Hero() {
                 href={personalInfo.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl glass-pill text-slate-700 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-white transition hover:scale-105"
                 aria-label="LinkedIn Profile"
+                className="w-10 h-10 rounded-xl surface-card flex items-center justify-center text-slate-700 hover:text-[#258BFF] dark:text-[#A7AEC4] dark:hover:text-[#258BFF] hover:border-[#258BFF]/50 transition-all hover:-translate-y-1"
               >
-                <FaLinkedin className="w-4 h-4 text-blue-500" />
+                <FaLinkedinIn className="w-4 h-4" />
               </a>
               <a
                 href={personalInfo.social.email}
-                className="p-2.5 rounded-xl glass-pill text-slate-700 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-white transition hover:scale-105"
                 aria-label="Send Email"
+                className="w-10 h-10 rounded-xl surface-card flex items-center justify-center text-slate-700 hover:text-[#853BFF] dark:text-[#A7AEC4] dark:hover:text-white hover:border-[#853BFF]/50 transition-all hover:-translate-y-1"
               >
-                <FaEnvelope className="w-4 h-4 text-rose-500" />
+                <FaEnvelope className="w-4 h-4" />
               </a>
             </motion.div>
 
           </div>
 
-          {/* Right Column: Glassmorphism Profile Showcase Card (Col 8-12) */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-5 relative"
-          >
-            {/* Ambient Backlight Behind Card */}
-            <div className="absolute -inset-2 bg-gradient-to-r from-indigo-500/20 via-purple-500/20 to-cyan-500/20 rounded-3xl blur-2xl opacity-75 -z-10" />
+          {/* Right Column: Interactive 3D Spatial Workspace + Floating Orbits */}
+          <div className="lg:col-span-6 min-w-0 relative flex items-center justify-center">
+            {/* Breathing Radial Purple Glow */}
+            <motion.div
+              animate={{ scale: [1, 1.07, 1], opacity: [0.65, 0.9, 0.65] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              className="pointer-events-none absolute inset-4 rounded-full bg-gradient-to-tr from-[#853BFF]/30 via-[#258BFF]/20 to-transparent blur-3xl -z-10"
+            />
 
-            {/* Central Glass Card */}
-            <div className="glass-card p-6 sm:p-8 rounded-3xl space-y-6 text-left relative overflow-hidden">
+            <div className="relative w-full max-w-[560px] mx-auto px-2 sm:px-0">
               
-              {/* Header inside glass card */}
-              <div className="flex items-center justify-between border-b border-slate-200/60 dark:border-white/10 pb-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-cyan-400 p-0.5 shadow-md">
-                    <div className="w-full h-full bg-white dark:bg-slate-900 rounded-[14px] flex items-center justify-center font-bold text-lg text-indigo-600 dark:text-indigo-400">
-                      MS
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-slate-900 dark:text-white text-base">
-                      {personalInfo.shortName} Shaikh
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Full-Stack Systems Engineer
-                    </p>
-                  </div>
-                </div>
-
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Available
-                </span>
+              {/* Stylized Script Tagline Top Right */}
+              <div className="hidden sm:block absolute -top-2 right-4 z-30 font-script text-2xl sm:text-3xl text-slate-700 dark:text-slate-200/95 tracking-wide select-none -rotate-3 drop-shadow">
+                Build. Innovate. Grow.
               </div>
 
-              {/* Core Skill Pills */}
-              <div className="space-y-2">
-                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                  Primary Tech Stack:
-                </span>
-                <div className="grid grid-cols-2 gap-2 text-xs font-medium">
-                  <div className="flex items-center gap-2 p-2.5 rounded-xl glass-pill text-slate-700 dark:text-slate-200">
-                    <FaReact className="text-[#61DAFB] text-base" />
-                    <span>React.js</span>
-                  </div>
-                  <div className="flex items-center gap-2 p-2.5 rounded-xl glass-pill text-slate-700 dark:text-slate-200">
-                    <FaNodeJs className="text-[#68A063] text-base" />
-                    <span>Node &amp; Express</span>
-                  </div>
-                  <div className="flex items-center gap-2 p-2.5 rounded-xl glass-pill text-slate-700 dark:text-slate-200">
-                    <SiMongodb className="text-[#47A248] text-base" />
-                    <span>MongoDB Atlas</span>
-                  </div>
-                  <div className="flex items-center gap-2 p-2.5 rounded-xl glass-pill text-slate-700 dark:text-slate-200">
-                    <SiElectron className="text-[#47848F] text-base" />
-                    <span>Electron Desktop</span>
-                  </div>
+              {/* 3D Perspective Tilting Workspace Visual */}
+              <TiltGlowCard maxTilt={5} glowColor="rgba(133, 59, 255, 0.2)" className="rounded-3xl">
+                <div
+                  className="relative rounded-3xl overflow-hidden"
+                  style={{
+                    WebkitMaskImage: "radial-gradient(ellipse 88% 84% at 50% 48%, #000 62%, transparent 100%)",
+                    maskImage: "radial-gradient(ellipse 88% 84% at 50% 48%, #000 62%, transparent 100%)"
+                  }}
+                >
+                  <img
+                    src={heroWorkspaceImg}
+                    alt="Full-stack developer workspace with dual code editor monitors and glowing purple halo"
+                    className="w-full h-auto object-cover block"
+                  />
                 </div>
-              </div>
+              </TiltGlowCard>
 
-              {/* Verified Metrics Grid */}
-              <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="p-3.5 rounded-2xl bg-white/40 dark:bg-white/[0.03] border border-white/60 dark:border-white/10 text-center">
-                  <div className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">9+</div>
-                  <div className="text-xs text-slate-600 dark:text-slate-400 font-medium">Public Projects</div>
-                </div>
-                <div className="p-3.5 rounded-2xl bg-white/40 dark:bg-white/[0.03] border border-white/60 dark:border-white/10 text-center">
-                  <div className="text-2xl font-bold text-cyan-600 dark:text-cyan-400">100%</div>
-                  <div className="text-xs text-slate-600 dark:text-slate-400 font-medium">Production Ready</div>
-                </div>
-              </div>
+              {/* Floating React Icon with Orbital Spin */}
+              <motion.div
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+                whileHover={{ scale: 1.15 }}
+                className="absolute top-6 sm:top-10 left-3 sm:left-0 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#121629]/95 backdrop-blur-md border border-[#61DAFB]/40 shadow-lg shadow-[#61DAFB]/20 flex items-center justify-center"
+                title="React.js"
+              >
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+                >
+                  <FaReact className="w-5 h-5 sm:w-6 sm:h-6 text-[#61DAFB]" />
+                </motion.div>
+              </motion.div>
 
-              {/* Bottom Feature Checkmarks */}
-              <div className="pt-2 border-t border-slate-200/60 dark:border-white/10 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-                <div className="flex items-center gap-2">
-                  <FiCheckCircle className="text-emerald-500 shrink-0" />
-                  <span>Cross-Device Cloud &amp; Desktop Ecosystems</span>
+              {/* Floating Node.js Icon */}
+              <motion.div
+                animate={{ y: [0, 8, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
+                whileHover={{ scale: 1.15 }}
+                className="absolute top-1/3 right-3 sm:right-0 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#121629]/95 backdrop-blur-md border border-[#68A063]/40 shadow-lg shadow-[#68A063]/20 flex items-center justify-center"
+                title="Node.js"
+              >
+                <FaNodeJs className="w-5 h-5 sm:w-6 sm:h-6 text-[#68A063]" />
+              </motion.div>
+
+              {/* Floating MongoDB Icon */}
+              <motion.div
+                animate={{ y: [0, -7, 0] }}
+                transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
+                whileHover={{ scale: 1.15 }}
+                className="hidden sm:flex absolute bottom-24 right-4 z-30 w-10 h-10 rounded-xl bg-[#121629]/95 backdrop-blur-md border border-[#47A248]/40 shadow-lg shadow-[#47A248]/20 items-center justify-center"
+                title="MongoDB"
+              >
+                <SiMongodb className="w-5 h-5 text-[#47A248]" />
+              </motion.div>
+
+              {/* Live Cycling "Currently building..." Glass Card */}
+              <div className="absolute bottom-1 sm:bottom-3 right-3 sm:right-1 z-30 px-3.5 py-2.5 rounded-2xl bg-[#121629]/95 backdrop-blur-xl border border-white/15 shadow-2xl text-left min-w-[205px]">
+                <div className="flex items-center gap-2 text-[11px] text-[#A7AEC4] font-medium">
+                  <span className="relative flex h-2 w-2 shrink-0">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                  </span>
+                  <span>Currently building...</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <FiCheckCircle className="text-emerald-500 shrink-0" />
-                  <span>Role-Based JWT Security &amp; Performant APIs</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <FiCheckCircle className="text-emerald-500 shrink-0" />
-                  <span>Tenup Software Mobile Internship Experience</span>
+                <div className="h-5 overflow-hidden mt-0.5 flex items-center">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={buildingItems[buildIdx]}
+                      initial={{ y: 12, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: -12, opacity: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="flex items-center gap-1.5 text-xs font-semibold text-white whitespace-nowrap"
+                    >
+                      <span className="text-[#853BFF]">•</span>
+                      <span>{buildingItems[buildIdx]}</span>
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
               </div>
 
             </div>
-          </motion.div>
+          </div>
 
         </div>
 
+        {/* Center Scroll Down Indicator */}
+        <div className="mt-8 sm:mt-10 flex justify-center">
+          <button
+            type="button"
+            onClick={() => scrollToSection("about")}
+            aria-label="Scroll to About section"
+            className="w-9 h-9 rounded-full btn-glass-outline flex items-center justify-center text-slate-600 dark:text-[#A7AEC4] hover:text-[#853BFF] dark:hover:text-white animate-bounce"
+          >
+            <FiChevronDown className="w-4 h-4" />
+          </button>
+        </div>
       </div>
     </section>
   );

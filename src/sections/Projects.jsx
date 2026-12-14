@@ -1,253 +1,255 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  FiSearch, 
-  FiGithub, 
-  FiExternalLink, 
-  FiLayers, 
-  FiCheckCircle, 
-  FiMaximize2 
-} from "react-icons/fi";
-import { projectsData } from "../data/projectsData";
+import { FaGithub, FaExternalLinkAlt, FaCodeBranch } from "react-icons/fa";
+import { FiArrowRight, FiBriefcase, FiFolder } from "react-icons/fi";
+import TiltGlowCard from "../components/TiltGlowCard";
+import { projectsData, projectCategories } from "../data/projectsData";
 
-export default function Projects({ onSelectProject }) {
-  const [selectedCategory, setSelectedCategory] = useState("all");
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const mernIds = ["filebridge", "ecommerce", "pulse-point", "peoplepay360", "transit-ops"];
-  const mobileDesktopIds = ["filebridge", "cake-shop-app"];
-  const enterpriseIds = ["traveloop", "odoo-cafe-pos", "interior-design"];
-
-  const categories = [
-    { id: "all", name: "All Projects", count: projectsData.length },
-    { id: "mern", name: "Full-Stack MERN", count: projectsData.filter((p) => mernIds.includes(p.id)).length },
-    { id: "mobile-desktop", name: "Mobile & Desktop", count: projectsData.filter((p) => mobileDesktopIds.includes(p.id)).length },
-    { id: "enterprise", name: "Enterprise & Other", count: projectsData.filter((p) => enterpriseIds.includes(p.id)).length }
-  ];
-
-  const filterProjects = (project) => {
-    // Category check
-    let matchesCat = true;
-    if (selectedCategory === "mern") {
-      matchesCat = mernIds.includes(project.id);
-    } else if (selectedCategory === "mobile-desktop") {
-      matchesCat = mobileDesktopIds.includes(project.id);
-    } else if (selectedCategory === "enterprise") {
-      matchesCat = enterpriseIds.includes(project.id);
-    }
-
-    if (!matchesCat) return false;
-
-    // Search query check
-    if (!searchQuery.trim()) return true;
-    const q = searchQuery.toLowerCase();
+const ProjectCardVisual = ({ project }) => {
+  if (project.image) {
     return (
-      project.title.toLowerCase().includes(q) ||
-      project.description.toLowerCase().includes(q) ||
-      project.technologies.some((t) => t.toLowerCase().includes(q))
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0D1020] border-b border-slate-200/60 dark:border-white/10">
+        <img
+          src={project.image}
+          alt={`${project.title} preview screenshot`}
+          loading="lazy"
+          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121629]/75 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
+        {project.liveUrl ? (
+          <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-[#070916]/85 backdrop-blur-md text-emerald-400 border border-emerald-500/30">
+            ● Live
+          </span>
+        ) : (
+          <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-[#070916]/85 backdrop-blur-md text-[#A7AEC4] border border-white/15">
+            GitHub Repo
+          </span>
+        )}
+      </div>
     );
-  };
-
-  const filteredProjects = projectsData.filter(filterProjects);
+  }
 
   return (
-    <section id="projects" className="py-20 sm:py-28 relative scroll-mt-16">
+    <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#0D1020] via-[#121629] to-[#070916] border-b border-slate-200/60 dark:border-white/10 p-4 flex flex-col justify-between text-left">
+      <div className="pointer-events-none absolute -top-10 -right-10 w-36 h-36 bg-[#853BFF]/20 blur-2xl rounded-full" />
+      <div className="pointer-events-none absolute -bottom-10 -left-10 w-32 h-32 bg-[#258BFF]/15 blur-2xl rounded-full" />
+
+      <div className="flex items-center justify-between gap-2 relative z-10">
+        <div className="w-8 h-8 rounded-lg bg-[#853BFF]/15 border border-[#853BFF]/30 flex items-center justify-center text-[#A78BFA]">
+          <FiFolder className="w-4 h-4" />
+        </div>
+        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-[#070916]/80 text-[#A7AEC4] border border-white/15">
+          GitHub Repo
+        </span>
+      </div>
+
+      <div className="relative z-10 space-y-1">
+        <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#853BFF]">
+          <FaCodeBranch className="w-3 h-3 shrink-0" />
+          <span className="truncate">Saad2607/{project.repoName}</span>
+        </div>
+        <div className="text-xs text-[#A7AEC4] line-clamp-1 font-medium">
+          {project.subtitle}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const ProjectCardItem = ({ project, idx, onSelectProject }) => (
+  <motion.article
+    layout
+    initial={{ y: 16 }}
+    whileInView={{ y: 0 }}
+    viewport={{ once: true, amount: 0.05 }}
+    transition={{ duration: 0.35, delay: Math.min(idx * 0.05, 0.25) }}
+    className="h-full"
+  >
+    <TiltGlowCard
+      maxTilt={4}
+      glowColor="rgba(133, 59, 255, 0.16)"
+      className="surface-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-[#853BFF]/55 transition-colors duration-300 text-left h-full"
+    >
+    <div>
+      <div
+        onClick={() => onSelectProject(project)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onSelectProject(project);
+          }
+        }}
+        aria-label={`Inspect ${project.title} details`}
+        className="cursor-pointer"
+      >
+        <ProjectCardVisual project={project} />
+      </div>
+
+      <div className="p-5 pb-3 space-y-2.5">
+        <div className="flex items-start justify-between gap-2">
+          <h3
+            onClick={() => onSelectProject(project)}
+            className="text-base sm:text-lg font-display font-bold text-slate-900 dark:text-white group-hover:text-[#853BFF] dark:group-hover:text-[#A78BFA] transition-colors cursor-pointer leading-snug"
+          >
+            {project.title}
+          </h3>
+
+          <button
+            type="button"
+            onClick={() => onSelectProject(project)}
+            aria-label={`Open ${project.title} details`}
+            className="w-8 h-8 rounded-full border border-slate-300 dark:border-white/15 flex items-center justify-center text-slate-600 dark:text-white shrink-0 group-hover:bg-gradient-to-r group-hover:from-[#853BFF] group-hover:to-[#258BFF] group-hover:border-transparent group-hover:text-white transition-all duration-200"
+          >
+            <FiArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+          </button>
+        </div>
+
+        <p className="text-xs sm:text-[13px] text-slate-600 dark:text-[#A7AEC4] leading-relaxed line-clamp-2">
+          {project.description}
+        </p>
+
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {project.technologies.slice(0, 4).map((tech) => (
+            <span
+              key={tech}
+              className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 text-slate-700 border border-slate-200 dark:bg-[#0D1020] dark:text-[#A7AEC4] dark:border-white/10"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    {/* Footer Actions: GitHub always shown; Live Demo ONLY if hosted on Vercel */}
+    <div className="px-5 pb-5 pt-2 flex items-center gap-2.5">
+      <a
+        href={project.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-semibold text-slate-800 dark:text-white btn-glass-outline"
+      >
+        <FaGithub className="w-3.5 h-3.5" />
+        <span>GitHub</span>
+      </a>
+
+      {project.liveUrl && (
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-semibold text-white btn-gradient-primary"
+        >
+          <span>Live Demo</span>
+          <FaExternalLinkAlt className="w-2.5 h-2.5" />
+        </a>
+      )}
+    </div>
+    </TiltGlowCard>
+  </motion.article>
+);
+
+export default function Projects({ onSelectProject }) {
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  const featuredProjects = projectsData.filter((p) => p.featured).slice(0, 4);
+  const otherPublicProjects = projectsData.filter((p) => !p.featured);
+
+  const filteredOtherProjects =
+    selectedCategory === "All"
+      ? otherPublicProjects
+      : otherPublicProjects.filter((p) => p.category === selectedCategory);
+
+  return (
+    <section id="projects" className="py-16 sm:py-20 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-            <span>Portfolio Catalog</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Featured Projects
-          </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-            Strictly showcasing the 9 public GitHub repositories authored by me at{" "}
-            <a 
-              href="https://github.com/Saad2607" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-indigo-600 dark:text-indigo-400 hover:underline font-mono"
+        {/* Featured Projects (Top 4 Vercel-Deployed Showcase Row) */}
+        <div className="space-y-7">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2.5 text-left">
+              <div className="section-badge">
+                <FiBriefcase className="w-3.5 h-3.5 text-[#853BFF]" />
+                <span>My Work</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white tracking-tight">
+                Featured Projects
+              </h2>
+            </div>
+
+            <a
+              href="#more-projects"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("more-projects")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-[#853BFF] dark:text-[#A7AEC4] dark:hover:text-white transition-colors group self-start sm:self-end"
             >
-              github.com/Saad2607
-            </a>.
-          </p>
-        </div>
-
-        {/* Filter Controls & Search Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          
-          {/* Category Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 max-w-full scrollbar-none">
-            {categories.map((cat) => {
-              const isSelected = selectedCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all shrink-0 flex items-center gap-2 ${
-                    isSelected
-                      ? "glass-button-primary text-white shadow-sm"
-                      : "glass-pill text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
-                  }`}
-                >
-                  <span>{cat.name}</span>
-                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                    isSelected ? "bg-white/20 text-white" : "bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-400"
-                  }`}>
-                    {cat.count}
-                  </span>
-                </button>
-              );
-            })}
+              <span>All Public Repositories ({projectsData.length})</span>
+              <FiArrowRight className="w-4 h-4 text-[#853BFF] group-hover:translate-x-1 transition-transform" />
+            </a>
           </div>
 
-          {/* Search Input */}
-          <div className="w-full sm:w-72 relative">
-            <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
-            <input
-              type="text"
-              placeholder="Search by tech or title..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 rounded-xl text-xs sm:text-sm glass-pill text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
-            />
-          </div>
-
-        </div>
-
-        {/* Projects Grid (Glassmorphism Cards) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
-          <AnimatePresence>
-            {filteredProjects.map((project, idx) => (
-              <motion.div
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {featuredProjects.map((project, idx) => (
+              <ProjectCardItem
                 key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3, delay: idx * 0.05 }}
-              >
-                <div className="glass-card glass-card-interactive p-6 sm:p-7 rounded-3xl flex flex-col justify-between h-full group">
-                  
-                  <div className="space-y-4">
-                    
-                    {/* Card Top: Number, Badge, Action Icons */}
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">
-                        // {project.number}
-                      </span>
-                      
-                      <div className="flex items-center gap-1.5">
-                        {project.badge && (
-                          <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
-                            {project.badge}
-                          </span>
-                        )}
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="p-1.5 rounded-lg glass-pill text-slate-500 hover:text-slate-900 dark:hover:text-white transition"
-                          title="View GitHub Repository"
-                        >
-                          <FiGithub className="w-3.5 h-3.5" />
-                        </a>
-                        {project.live && (
-                          <a
-                            href={project.live}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-1.5 rounded-lg glass-pill text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition"
-                            title="Launch Live Demo"
-                          >
-                            <FiExternalLink className="w-3.5 h-3.5" />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Title & Subtitle */}
-                    <div className="space-y-1">
-                      <h3 
-                        onClick={() => onSelectProject(project)}
-                        className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition cursor-pointer"
-                      >
-                        {project.title}
-                      </h3>
-                      <p className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
-                        {project.subtitle}
-                      </p>
-                    </div>
-
-                    {/* Description */}
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
-                      {project.description}
-                    </p>
-
-                    {/* Key Capability Checkmark */}
-                    {project.highlights?.[0] && (
-                      <div className="p-2.5 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-white/50 dark:border-white/5 flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
-                        <FiCheckCircle className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                        <span className="line-clamp-2">{project.highlights[0]}</span>
-                      </div>
-                    )}
-
-                  </div>
-
-                  {/* Card Bottom: Tech Stack & Actions */}
-                  <div className="pt-6 space-y-4">
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.technologies.slice(0, 4).map((tech) => (
-                        <span key={tech} className="px-2 py-0.5 rounded-md glass-pill text-[10px] font-medium text-slate-600 dark:text-slate-300">
-                          {tech}
-                        </span>
-                      ))}
-                      {project.technologies.length > 4 && (
-                        <span className="text-[10px] text-slate-400 font-mono px-1 self-center">
-                          +{project.technologies.length - 4}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="pt-3 border-t border-slate-200/60 dark:border-white/10 flex items-center justify-between text-xs font-semibold">
-                      <button
-                        onClick={() => onSelectProject(project)}
-                        className="text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-white transition flex items-center gap-1.5"
-                      >
-                        <FiMaximize2 className="w-3.5 h-3.5" />
-                        <span>Case Study</span>
-                      </button>
-
-                      {project.live ? (
-                        <a
-                          href={project.live}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 hover:underline"
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                          <span>Live Demo</span>
-                        </a>
-                      ) : (
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-indigo-600 dark:text-indigo-400 hover:underline"
-                        >
-                          GitHub Repo
-                        </a>
-                      )}
-                    </div>
-                  </div>
-
-                </div>
-              </motion.div>
+                project={project}
+                idx={idx}
+                onSelectProject={onSelectProject}
+              />
             ))}
-          </AnimatePresence>
+          </div>
+        </div>
+
+        {/* More Public GitHub Repositories (Other Public Projects) */}
+        <div id="more-projects" className="space-y-6 pt-4 border-t border-slate-200/70 dark:border-white/10 scroll-mt-24">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 text-left">
+            <div>
+              <h3 className="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-white">
+                More Public GitHub Projects
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-[#A7AEC4] mt-0.5">
+                Additional public repositories from github.com/Saad2607 (only Vercel-hosted apps include a Live Demo link).
+              </p>
+            </div>
+
+            {/* Category Filter Pills */}
+            <div className="flex flex-wrap items-center gap-2">
+              {projectCategories.map((cat) => {
+                const isActive = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                      isActive
+                        ? "btn-gradient-primary text-white"
+                        : "surface-card text-slate-700 dark:text-[#A7AEC4] hover:text-slate-900 dark:hover:text-white"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <AnimatePresence mode="popLayout">
+              {filteredOtherProjects.map((project, idx) => (
+                <ProjectCardItem
+                  key={project.id}
+                  project={project}
+                  idx={idx}
+                  onSelectProject={onSelectProject}
+                />
+              ))}
+            </AnimatePresence>
+          </div>
         </div>
 
       </div>

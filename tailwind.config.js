@@ -8,56 +8,37 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
+        sans: ['Inter', 'Manrope', 'sans-serif'],
+        display: ['Manrope', 'Inter', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
+        script: ['Caveat', 'cursive'],
       },
       colors: {
-        brand: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
-          950: '#0b0f19',
-        },
+        void: '#070916',
+        panel: '#0D1020',
+        card: '#121629',
+        accentPurple: '#853BFF',
+        accentBlue: '#258BFF',
+        mutedText: '#A7AEC4',
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'float': 'float 6s ease-in-out infinite',
-        'glow': 'glow 2.5s ease-in-out infinite alternate',
-        'shimmer': 'shimmer 4s ease-in-out infinite',
+        'float-delayed': 'float 6s ease-in-out 2s infinite',
+        'float-slow': 'float 7.5s ease-in-out 1s infinite',
       },
       keyframes: {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-10px)' },
         },
-        glow: {
-          '0%': { opacity: '0.4' },
-          '100%': { opacity: '0.8' },
-        },
-        shimmer: {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-        },
       },
       boxShadow: {
-        'glow-sm': '0 0 20px -3px rgba(59, 130, 246, 0.25)',
-        'glow-md': '0 0 35px -5px rgba(59, 130, 246, 0.35)',
-        'glow-indigo': '0 0 35px -5px rgba(99, 102, 241, 0.35)',
-        'glow-cyan': '0 0 35px -5px rgba(6, 182, 212, 0.35)',
-      },
-      backgroundImage: {
-        'grid-pattern': 'radial-gradient(circle, rgba(99, 102, 241, 0.15) 1px, transparent 1px)',
-        'hero-gradient': 'radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.25), transparent 70%)',
-        'linear-glow': 'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(99, 102, 241, 0.18), transparent 70%)',
+        'purple-glow': '0 0 35px -5px rgba(133, 59, 255, 0.45)',
+        'blue-glow': '0 0 35px -5px rgba(37, 139, 255, 0.35)',
+        'card-dark': '0 16px 40px -12px rgba(0, 0, 0, 0.65)',
       },
     },
   },
   plugins: [],
-}
+};
